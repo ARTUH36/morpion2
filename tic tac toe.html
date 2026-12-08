@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            #game {
+                position: absolute;
+                width: 800px;
+                height: 800px;
+                left: 50%;
+                background-image: url("ttt.png");
+                background-repeat: no-repeat;
+                background-size: contain;
+                transform: translate(-50%)
+            }
+            .circle {
+                position: absolute;
+                width: 200px;
+                height: 200px;
+                background-image: url("circle.png");
+                background-repeat: no-repeat;
+                background-size: contain;
+                z-index: 10;
+            }
+            .x {
+                position: absolute;
+                width: 200px;
+                height: 200px;
+                background-image: url("x.png");
+                background-repeat: no-repeat;
+                background-size: contain;
+            }
+            .empty {
+                position: absolute;
+                width: 200px;
+                height: 200px;
+                background-image: url("empty.png");
+                background-repeat: no-repeat;
+                background-size: contain;
+                z-index: 5;
+            }
+            .score {
+                position: absolute;
+                width: 500px;
+                height: 200px;
+                transform: scale(0.5);
+                opacity: 0;
+                top: 100px;
+                left: 150px;
+                background-color: red;
+                border-radius: 30px;
+                z-index: 20;
+                text-shadow: black;
+                font-weight: 300;
+                font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                font-size: 100px;
+                text-align: center;
+                color: aqua;
+                transition: all 0.5s ease-out;
+                pointer-events: none;
+            }
+            .score_bad {
+                opacity: 1;
+                transform: scale(1);
+            }
+            @keyframes anim {
+                from {box-shadow: 0 0 50px 10px rgba(184, 41, 255, 0.8);}
+                to {box-shadow: 0 0 0px 10px rgba(184, 41, 255, 0.8);}
+            }
+            .line {
+                position:absolute;
+                height:40px;
+                background-color: rgb(75, 0, 129);
+                box-shadow: 0 0 50px 10px rgba(184, 41, 255, 0.8);
+                opacity: 0;
+                width: 0px;
+                z-index: 10;
+                top:100px;
+                left:100px;
+                border-radius: 30px;
+                transition: width 0.5s ease-out;
+                animation: anim 1s infinite alternate;
+            }
+        </style>
+    </head>
+<body>
+   <div id="game"></div>
+   <div id="score"></div>
+   <div id="line" class="line"></div>
+</body>
+<script src="ttt.js"></script>
+</html>
